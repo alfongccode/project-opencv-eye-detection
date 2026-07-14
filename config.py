@@ -1,0 +1,1 @@
+FPS_LIMIT = 5
