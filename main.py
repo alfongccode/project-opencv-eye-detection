@@ -1,17 +1,22 @@
 import cv2
 import argparse
 import numpy as np
+from datetime import datetime
 from video_controller import VideoSession
           
 def save_movement_history(history, key, coords):
+    entry = {
+        "coords": coords,
+        "timestamp": datetime.now().isoformat()
+    }
     if key in history:
-        history[key].append(coords)
+        history[key].append(entry)
     else:
-        history[key] = [coords]
+        history[key] = [entry]
         
 def draw_movement_line(frame, history, key, color=(0, 0, 255), thickness=4):
     if key in  history:
-        np_points = np.array(movement_history[key][-10:], dtype=np.int32)
+        np_points = np.array([entry['coords'] for entry in movement_history[key][-10:]], dtype=np.int32)
         np_points = np_points.reshape((-1, 1, 2))
         cv2.polylines(frame, [np_points], color=color, thickness=thickness, isClosed=False)
 
